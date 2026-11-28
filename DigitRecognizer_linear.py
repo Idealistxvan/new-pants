@@ -52,7 +52,7 @@ def train(model,dataloader,loss_fn,optimizer,epoch,device,save_path):
         optimizer.step()
         loss_sum += loss.item()
     epoch_loss = loss_sum / len(dataloader)
-    cur_lr = optimizer.param_groups[0]["lr"]   # 本 epoch 实际使用的学习率                          # ✅ 一个 epoch 只走一步，必须在 batch 循环外
+    cur_lr = optimizer.param_groups[0]["lr"]   # 本 epoch 实际使用的学习率                          
     # torch.save(model.state_dict(), save_path)
     print(f"Epoch {epoch}, loss: {epoch_loss:.4f}, lr: {cur_lr:.6f}")
 
